@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Comeback">
+<meta name="theme-color" content="#1E4D42">
+<title>The Comeback Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g: #1E4D42; --g2: #2F5D50; --g-soft: #E5EFEC; --g-lite: #C2D9D2;
+  --a: #C97B2E; --a-soft: #FAF0E3; --a-dark: #7A4A18;
+  --ink: #1A1F1E; --muted: #6B7870; --faint: #EBE7DE;
+  --card: #FFFFFF; --bg: #F4F1EA;
+  --red: #B84B30; --red-s: #FAE8E4;
+  --ok: #2F7A52; --ok-s: #E5F2EA;
+  --warn: #B87020; --warn-s: #FAF0E0;
+  --r: 14px; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.05);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  font-family: 'Spline Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+  height: 100%; display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* HEADER */
+.hdr {
+  background: var(--g); padding: 52px 18px 0;
+  flex-shrink: 0; border-radius: 0 0 20px 20px;
+}
+.hdr-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.hdr-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); font-weight: 600; }
+.hdr-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; color: #fff; line-height: 1.1; }
+.hdr-badge { background: rgba(255,255,255,.15); border-radius: 12px; padding: 8px 12px; text-align: center; min-width: 60px; }
+.hdr-badge .n { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; color: #fff; line-height: 1; }
+.hdr-badge .s { font-size: 10px; color: rgba(255,255,255,.6); margin-top: 2px; }
+
+/* TABS */
+.tabs { display: flex; padding: 0 6px 10px; gap: 2px; }
+.tab { flex: 1; background: transparent; border: none; cursor: pointer; padding: 7px 3px 6px;
+  border-radius: 10px; transition: .15s; font-family: 'Spline Sans', system-ui, sans-serif; }
+.tab-icon { font-size: 18px; display: block; line-height: 1; }
+.tab-label { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.55); margin-top: 3px; display: block; }
+.tab.on .tab-label { color: #fff; }
+.tab.on { background: rgba(255,255,255,.18); }
+
+/* SCROLL AREA */
+.scroll { flex: 1; overflow-y: auto; padding: 14px 14px 28px; -webkit-overflow-scrolling: touch; }
+.panel { display: none; animation: fadeIn .2s ease; }
+.panel.on { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* CARDS */
+.card { background: var(--card); border: 1px solid rgba(0,0,0,.07); border-radius: var(--r);
+  padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.card-ey { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--a); font-weight: 600; margin-bottom: 4px; }
+.card-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.card-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+/* GROUP LABEL */
+.g-lbl { font-size: 11px; font-weight: 600; color: var(--g2); text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 6px; }
+.g-lbl:first-child { margin-top: 2px; }
+
+/* LIGHTS */
+.light { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; margin-bottom: 7px; font-size: 13px; line-height: 1.5; }
+.light:last-child { margin-bottom: 0; }
+.light .pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.light.g { background: var(--ok-s); } .light.g .pip { background: var(--ok); }
+.light.y { background: var(--warn-s); } .light.y .pip { background: var(--warn); }
+.light.r { background: var(--red-s); } .light.r .pip { background: var(--red); }
+
+/* NUM PICKER */
+.num-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0;
+  border-bottom: 1px solid var(--faint); }
+.num-row:last-child { border-bottom: none; padding-bottom: 0; }
+.num-lhs { flex: 1; }
+.num-label { font-size: 14px; font-weight: 600; }
+.num-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.bar-row { display: flex; gap: 2px; margin-top: 5px; }
+.bar-seg { height: 4px; border-radius: 2px; flex: 1; background: var(--faint); transition: background .2s; }
+.num-ctrl { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 12px; }
+.nbtn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,.12);
+  background: var(--card); color: var(--ink); font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; line-height: 1;
+  font-family: 'Spline Sans', system-ui, sans-serif; transition: .12s; }
+.nbtn:active { transform: scale(.92); }
+.nbtn.pos { background: var(--g); border-color: var(--g); color: #fff; }
+.nval { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700;
+  width: 28px; text-align: center; }
+
+/* INPUTS */
+input[type="number"], textarea {
+  border: 1.5px solid rgba(0,0,0,.12); border-radius: 10px;
+  padding: 9px 12px; font-size: 15px; font-weight: 600;
+  font-family: 'Spline Sans', system-ui, sans-serif;
+  color: var(--ink); background: var(--card); width: 100%; outline: none; transition: .15s;
+}
+input[type="number"]:focus, textarea:focus { border-color: var(--g2); }
+.inp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.inp-row label { font-size: 13px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+.inp-row input { width: 100px; text-align: right; }
+textarea { resize: none; line-height: 1.5; font-size: 14px; font-weight: 400; }
+
+/* TAGS */
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { border: 1.5px solid rgba(0,0,0,.12); border-radius: 10px; padding: 6px 11px;
+  font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted);
+  background: var(--card); transition: .15s; font-family: 'Spline Sans', system-ui, sans-serif; }
+.tag.on { background: var(--g); border-color: var(--g); color: #fff; }
+.tag:active { transform: scale(.95); }
+
+/* CHECKLIST */
+.check-row { display: flex; gap: 11px; align-items: flex-start; padding: 10px 0;
+  border-bottom: 1px solid var(--faint); cursor: pointer; }
+.check-row:last-child { border-bottom: none; padding-bottom: 0; }
+.check-row:active { opacity: .7; }
+.chk { width: 22px; height: 22px; border-radius: 6px; border: 2px solid rgba(0,0,0,.18);
+  background: var(--card); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px; transition: .15s; }
+.chk.on { background: var(--g); border-color: var(--g); }
+.chk svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3.5; fill: none; display: none; }
+.chk.on svg { display: block; }
+.ck-text { font-size: 14px; font-weight: 600; transition: color .15s; }
+.ck-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ck-done { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
+
+/* PROTEIN */
+.big-target { background: var(--g); color: #fff; border-radius: var(--r); padding: 20px; text-align: center; margin-bottom: 10px; }
+.big-target .n { font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1; }
+.big-target .u { font-size: 14px; opacity: .8; margin-top: 4px; }
+.big-target .s { font-size: 12px; opacity: .6; margin-top: 6px; }
+.stats-2 { display: flex; gap: 8px; margin-bottom: 10px; }
+.stat-box { flex: 1; background: var(--a-soft); border-radius: 12px; padding: 14px; text-align: center; }
+.stat-box .v { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700; }
+.stat-box .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.meal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; }
+.meal-btn { border: 1.5px solid rgba(0,0,0,.12); border-radius: 12px; padding: 14px 8px;
+  text-align: center; cursor: pointer; background: var(--card); transition: .15s;
+  font-family: 'Spline Sans', system-ui, sans-serif; }
+.meal-btn.on { background: var(--g-soft); border-color: var(--g2); }
+.meal-btn .mv { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700; color: var(--g2); }
+.meal-btn .ml { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.meal-btn .mc { font-size: 11px; color: var(--g2); margin-top: 2px; font-weight: 600; }
+.prog-track { height: 8px; background: var(--faint); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--a); border-radius: 4px; transition: width .4s; }
+.prog-label { font-size: 13px; color: var(--muted); text-align: center; margin-top: 7px; }
+
+/* SUPPLEMENTS */
+.tier-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 5px 11px;
+  border-radius: 8px; margin-bottom: 12px; }
+.tier-g { background: var(--g); color: #fff; }
+.tier-a { background: var(--a-soft); color: var(--a-dark); }
+.tier-n { background: var(--faint); color: var(--muted); }
+.supp { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 14px; margin-bottom: 9px; }
+.supp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+.supp-name { font-weight: 700; font-size: 14px; }
+.supp-dose { background: var(--g-soft); color: var(--g); font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 7px; white-space: nowrap; flex-shrink: 0; }
+.supp-desc { font-size: 13px; color: var(--ink); margin-bottom: 6px; line-height: 1.5; }
+.when-row { display: flex; align-items: flex-start; gap: 6px; }
+.when-pill { background: var(--a-soft); color: var(--a); font-size: 11px; font-weight: 600;
+  padding: 2px 7px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; }
+.when-txt { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.peptide { border-radius: 12px; padding: 14px; margin-bottom: 9px; }
+.pep-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 7px; color: #fff; margin-bottom: 6px; }
+.pep-role { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+.pep-desc { font-size: 13px; line-height: 1.5; margin-bottom: 5px; }
+.pep-knee { font-size: 12px; font-weight: 600; line-height: 1.5; }
+.sched-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0;
+  border-bottom: 1px solid var(--faint); }
+.sched-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sched-pill { background: var(--g); color: #fff; font-size: 11px; font-weight: 600;
+  padding: 4px 8px; border-radius: 7px; flex-shrink: 0; white-space: nowrap; margin-top: 1px; }
+.sched-txt { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* WORKOUT */
+.trk-grid { display: grid; grid-template-columns: 38px repeat(4, 1fr); gap: 5px; }
+.trk-hd { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 0; }
+.trk-wk { font-size: 12px; font-weight: 600; display: flex; align-items: center; color: var(--ink); }
+.trk-dot { border: 1.5px solid rgba(0,0,0,.12); border-radius: 9px; aspect-ratio: 1/1;
+  background: var(--card); cursor: pointer; display: flex; align-items: center;
+  justify-content: center; transition: .15s; }
+.trk-dot.on { background: var(--g); border-color: var(--g); }
+.trk-dot svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 3.5; fill: none; display: none; }
+.trk-dot.on svg { display: block; }
+.phase-hdr { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; }
+.phase-hdr:active { opacity: .7; }
+.phase-num { width: 42px; height: 42px; border-radius: 11px; background: var(--g-soft);
+  color: var(--g); font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px;
+  font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.phase-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; }
+.phase-weeks { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.phase-chev { margin-left: auto; color: var(--muted); font-size: 14px; transition: transform .2s; }
+.phase-chev.open { transform: rotate(90deg); }
+.phase-body { display: none; padding: 10px 0 4px; }
+.phase-body.open { display: block; }
+.phase-goal { background: var(--a-soft); border-radius: 10px; padding: 11px 13px;
+  font-size: 13px; color: var(--a-dark); margin-bottom: 12px; line-height: 1.5; }
+.day-lbl { font-size: 11px; font-weight: 600; color: var(--g2); text-transform: uppercase;
+  letter-spacing: .08em; margin: 10px 0 6px; }
+.ex-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ex-tbl td { padding: 8px 4px 8px 0; border-bottom: 1px solid var(--faint); vertical-align: top; line-height: 1.4; }
+.ex-tbl td:last-child { text-align: right; color: var(--g2); font-weight: 600;
+  white-space: nowrap; padding-left: 8px; padding-right: 0; }
+.ex-tbl tr:last-child td { border-bottom: none; }
+.callout { border-left: 3px solid var(--a); padding: 11px 14px; border-radius: 0 11px 11px 0;
+  background: var(--card); font-size: 13px; color: var(--ink); margin-top: 12px; line-height: 1.5; box-shadow: var(--shadow); }
+
+/* HISTORY */
+.avgs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.avg-card { background: var(--a-soft); border-radius: 11px; padding: 12px 6px; text-align: center; }
+.avg-card .v { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; }
+.avg-card .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.dose-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dose-stat { background: var(--g-soft); border-radius: 11px; padding: 12px; text-align: center; }
+.dose-stat .v { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; color: var(--g); }
+.dose-stat .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.hist-card { background: var(--card); border: 1px solid rgba(0,0,0,.07); border-radius: var(--r);
+  padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); cursor: pointer; }
+.hist-row { display: flex; align-items: center; gap: 12px; }
+.hist-date { background: var(--g-soft); border-radius: 10px; padding: 8px 10px;
+  text-align: center; flex-shrink: 0; }
+.hist-date .wd { font-size: 10px; font-weight: 600; color: var(--g); }
+.hist-date .mo { font-size: 13px; font-weight: 700; color: var(--g); }
+.hist-info { flex: 1; min-width: 0; }
+.hist-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+.htag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 7px; }
+.htag.g { background: var(--g-soft); color: var(--g); }
+.htag.a { background: var(--a-soft); color: var(--a); }
+.hist-meta { font-size: 12px; color: var(--muted); }
+.hist-knee { flex-shrink: 0; text-align: right; }
+.hist-knee .v { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; }
+.hist-knee .l { font-size: 10px; color: var(--muted); }
+.hist-detail { display: none; padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--faint); }
+.hist-detail.open { display: block; }
+.detail-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.dscore { text-align: center; }
+.dscore .v { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700; }
+.dscore .l { font-size: 11px; color: var(--muted); }
+.detail-block { background: var(--faint); border-radius: 10px; padding: 10px; font-size: 13px;
+  color: var(--ink); margin-bottom: 8px; line-height: 1.5; }
+.detail-block b { color: var(--g2); }
+.completed-checks { display: flex; flex-wrap: wrap; gap: 5px; }
+.cc { font-size: 11px; background: var(--g-soft); color: var(--g); padding: 2px 8px; border-radius: 7px; font-weight: 600; }
+.empty-hist { text-align: center; padding: 40px 0; color: var(--muted); font-size: 14px; }
+.export-btn { display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; background: var(--g); color: #fff; border: none; border-radius: 12px;
+  padding: 14px; font-size: 14px; font-weight: 600; font-family: 'Spline Sans', system-ui, sans-serif;
+  cursor: pointer; margin-bottom: 14px; transition: .15s; }
+.export-btn:active { opacity: .8; transform: scale(.98); }
+.install-card { background: var(--g-soft); border: 1px solid var(--g-lite); border-radius: var(--r);
+  padding: 16px; margin-bottom: 14px; }
+.install-title { font-weight: 700; font-size: 14px; color: var(--g); margin-bottom: 8px; }
+.install-step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 7px; font-size: 13px; line-height: 1.4; }
+.install-step:last-child { margin-bottom: 0; }
+.install-num { width: 22px; height: 22px; border-radius: 50%; background: var(--g); color: #fff;
+  font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.footer-disc { font-size: 11px; color: var(--muted); text-align: center; padding: 8px 0 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-eyebrow" id="hdr-date">Loading...</div>
+      <div class="hdr-title">Comeback Plan</div>
+    </div>
+    <div class="hdr-badge">
+      <div class="n" id="check-count">0</div>
+      <div class="s">/ <span id="check-total">0</span> done</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="switchTab('today')">
+      <span class="tab-icon">📋</span><span class="tab-label">Today</span>
+    </button>
+    <button class="tab" onclick="switchTab('protein')">
+      <span class="tab-icon">🥩</span><span class="tab-label">Protein</span>
+    </button>
+    <button class="tab" onclick="switchTab('klow')">
+      <span class="tab-icon">💊</span><span class="tab-label">KLOW</span>
+    </button>
+    <button class="tab" onclick="switchTab('workout')">
+      <span class="tab-icon">🏋️</span><span class="tab-label">Workout</span>
+    </button>
+    <button class="tab" onclick="switchTab('history')">
+      <span class="tab-icon">📊</span><span class="tab-label">History</span>
+    </button>
+  </div>
+</div>
+
+<!-- SCROLL AREA -->
+<div class="scroll" id="scroll">
+
+<!-- TODAY TAB -->
+<div class="panel on" id="panel-today">
+
+  <div class="card">
+    <div class="card-title">How are you feeling?</div>
+    <div class="card-sub">Everything auto-saves as you tap</div>
+
+    <div class="num-row">
+      <div class="num-lhs">
+        <div class="num-label">Energy</div>
+        <div class="bar-row" id="bars-energy"></div>
+      </div>
+      <div class="num-ctrl">
+        <button class="nbtn" onclick="adj('energy',-1,1,5)">−</button>
+        <span class="nval" id="val-energy">3</span>
+        <button class="nbtn pos" onclick="adj('energy',1,1,5)">+</button>
+      </div>
+    </div>
+
+    <div class="num-row">
+      <div class="num-lhs">
+        <div class="num-label">Sleep quality</div>
+        <div class="bar-row" id="bars-sleep"></div>
+      </div>
+      <div class="num-ctrl">
+        <button class="nbtn" onclick="adj('sleep',-1,1,5)">−</button>
+        <span class="nval" id="val-sleep">3</span>
+        <button class="nbtn pos" onclick="adj('sleep',1,1,5)">+</button>
+      </div>
+    </div>
+
+    <div class="num-row">
+      <div class="num-lhs">
+        <div class="num-label">Knee pain</div>
+        <div class="bar-row" id="bars-knee"></div>
+      </div>
+      <div class="num-ctrl">
+        <button class="nbtn" onclick="adj('knee',-1,0,10)">−</button>
+        <span class="nval" id="val-knee">3</span>
+        <button class="nbtn pos" style="background:var(--ok);border-color:var(--ok)" onclick="adj('knee',1,0,10)">+</button>
+      </div>
+    </div>
+
+    <div class="num-row" style="padding-bottom:0">
+      <div class="num-label">Weight (lbs)</div>
+      <input type="number" inputmode="decimal" placeholder="optional" id="inp-weight"
+        style="width:100px;text-align:right" oninput="sf('weight',this.value)">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Retatrutide</div>
+    <div class="inp-row" style="margin-bottom:12px">
+      <label>Dose (mg)</label>
+      <input type="number" inputmode="decimal" placeholder="e.g. 2" id="inp-reta" oninput="sf('retaDose',this.value)">
+    </div>
+    <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Side effects today</div>
+    <div class="tag-wrap" id="sides-area"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">KLOW Peptide</div>
+    <div class="inp-row" style="margin-bottom:12px">
+      <label>Dose (mg)</label>
+      <input type="number" inputmode="decimal" placeholder="e.g. 2" id="inp-klow" oninput="sf('klowDose',this.value)">
+    </div>
+    <textarea id="inp-klow-notes" rows="2" placeholder="Notes: injection site, how you feel after, anything unusual..." oninput="sf('klowNotes',this.value)"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Daily checklist</div>
+    <div id="checklist-area"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Notes</div>
+    <textarea id="inp-notes" rows="3" placeholder="Workout notes, how the session felt, anything to remember..." oninput="sf('notes',this.value)"></textarea>
+  </div>
+
+</div>
+
+<!-- PROTEIN TAB -->
+<div class="panel" id="panel-protein">
+
+  <div class="card">
+    <div class="card-title">Your numbers</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">Current (lbs)</div>
+        <input type="number" inputmode="numeric" placeholder="e.g. 230" id="inp-curW" oninput="sp('curW',this.value);calcProtein()">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;margin-bottom:6px">Goal (lbs)</div>
+        <input type="number" inputmode="numeric" placeholder="e.g. 185" id="inp-goalW" oninput="sp('goalW',this.value);calcProtein()">
+      </div>
+    </div>
+  </div>
+
+  <div class="big-target">
+    <div class="n" id="p-target">--</div>
+    <div class="u">grams of protein per day</div>
+    <div class="s" id="p-range">Enter weights above to set target</div>
+  </div>
+
+  <div class="stats-2">
+    <div class="stat-box"><div class="v" id="p-water">--</div><div class="l">oz water / day</div></div>
+    <div class="stat-box"><div class="v" id="p-per">--</div><div class="l">g per meal x 4</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tap each meal when you hit it</div>
+    <div class="meal-grid" id="meal-area"></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0"></div></div>
+    <div class="prog-label" id="prog-label">0 g today</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">When appetite drops on Reta</div>
+    <div class="light g"><div class="pip"></div>Protein first on the plate before anything else fills you up.</div>
+    <div class="light g"><div class="pip"></div>20 to 40 g per sitting, four times a day. Spread beats one big hit.</div>
+    <div class="light y"><div class="pip"></div>Protein shake is your backstop on rough nausea days. Keep whey stocked.</div>
+    <div class="light g"><div class="pip"></div>Always stocked: eggs, Greek yogurt, cottage cheese, chicken, fish, lentils.</div>
+  </div>
+
+</div>
+
+<!-- KLOW TAB -->
+<div class="panel" id="panel-klow">
+
+  <div class="card">
+    <div class="card-ey">Research compound</div>
+    <div class="card-title">KLOW: why it matters for you</div>
+    <div class="card-sub">4-peptide blend targeting everything ACL and meniscus recovery needs</div>
+    <div class="light g"><div class="pip"></div>KLOW and Retatrutide work through completely different pathways. No interference with each other.</div>
+    <div class="light y"><div class="pip"></div><b>Water retention from KLOW (GHK-Cu) makes the scale unreliable.</b> Track tape measurements and photos, not just the number.</div>
+    <div class="light g"><div class="pip"></div>BPC-157 in KLOW heals gut lining, which may reduce Retatrutide GI side effects. Genuine bonus benefit.</div>
+    <div class="light y"><div class="pip"></div>Both are research / investigational only. Clear with a clinician. Proper sterile injection technique for both.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:12px">The 4 peptides, plain English</div>
+
+    <div class="peptide" style="background:#E5EFEC">
+      <span class="pep-tag" style="background:var(--g)">BPC-157</span>
+      <div class="pep-role">Tissue repair specialist</div>
+      <div class="pep-desc">Grows new blood vessels into injury sites, signals healing factors to damaged tissue, and protects the gut lining. Think of it as the crew that builds the road so supplies can get to the repair site.</div>
+      <div class="pep-knee" style="color:var(--g)">Cartilage and tendon repair data (preclinical). Drives angiogenesis, the critical early step in ACL graft integration. Also may reduce Reta GI nausea by healing gut lining.</div>
+    </div>
+
+    <div class="peptide" style="background:#E5EFEC">
+      <span class="pep-tag" style="background:var(--g2)">TB-500</span>
+      <div class="pep-role">Systemic healing activator</div>
+      <div class="pep-desc">Helps cells migrate to injury sites, promotes flexibility and remodeling in connective tissue, and supports blood vessel growth across the whole body. Works synergistically with BPC-157.</div>
+      <div class="pep-knee" style="color:var(--g)">Supports connective tissue around the ACL and meniscus. Combined with BPC-157, this is why the pair is called the Wolverine Stack in the biohacking community.</div>
+    </div>
+
+    <div class="peptide" style="background:var(--a-soft)">
+      <span class="pep-tag" style="background:var(--a)">GHK-Cu</span>
+      <div class="pep-role">Collagen architect</div>
+      <div class="pep-desc">A copper peptide that influences thousands of genes involved in tissue repair and collagen production. Levels decline with age. The largest component in the KLOW blend for this reason.</div>
+      <div class="pep-knee" style="color:var(--a-dark)">Drives collagen synthesis in tendons and joint tissue. Overlaps with your collagen supplement, so reduce that dose by half on KLOW days. Also the main cause of water retention on KLOW, so use tape not scale.</div>
+    </div>
+
+    <div class="peptide" style="background:var(--red-s)">
+      <span class="pep-tag" style="background:var(--red)">KPV</span>
+      <div class="pep-role">Inflammation controller</div>
+      <div class="pep-desc">Derived from alpha-MSH. Calms the inflammatory cascade that, when unchecked after surgery, delays healing and causes chronic pain. Works on the NF-kB pathway specifically.</div>
+      <div class="pep-knee" style="color:var(--red)">Reduces persistent low-grade inflammation after ACL surgery. Warning: less swelling does not mean the knee is fine. KPV reduces the swelling signal, so track pain number carefully, not swelling alone.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ey">What changes with KLOW</div>
+    <div class="card-title">Plan adjustments</div>
+    <div style="margin-top:10px">
+      <div class="light g"><div class="pip"></div><b>Reduce collagen supplement on KLOW days.</b> GHK-Cu covers that mechanism. Half dose or skip on days you take KLOW.</div>
+      <div class="light g"><div class="pip"></div><b>Slightly faster phase progression possible</b> if pain stays consistently 0 to 2. Pain rule still governs, but KLOW is giving your tissues real support underneath.</div>
+      <div class="light y"><div class="pip"></div><b>Reduced swelling does not mean the knee is healed.</b> KPV dampens the signal. Track pain number, not swelling alone.</div>
+      <div class="light g"><div class="pip"></div><b>KLOW timing for knee:</b> take it 30 to 60 min before lower-body sessions, just like the collagen timing. Best joint healing stimulus at time of loading.</div>
+      <div class="light y"><div class="pip"></div><b>Scale is unreliable on KLOW.</b> GHK-Cu causes water retention. Tape measure (waist, hips, thigh) and progress photos are your real progress markers.</div>
+      <div class="light g"><div class="pip"></div><b>Protocol note:</b> typical KLOW protocols run 5 days on / 2 off, or daily. First week use half dose to assess tolerance. Most cycles run 8 to 12 weeks.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tier-badge tier-g">Tier 1: Do these</span>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Creatine Monohydrate</span><span class="supp-dose">5 g / day</span></div><div class="supp-desc">Holds muscle during rapid weight loss. Mild cognitive benefits for ADHD-related focus and mental fatigue. No loading phase. Just take daily consistently.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">Any time. Mix in anything. Consistency beats timing.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Vitamin D3 + K2</span><span class="supp-dose">2,000 to 5,000 IU D3 + 100 mcg K2</span></div><div class="supp-desc">Rapid weight loss depletes bone mineral density. D3 drives calcium absorption. K2 directs it into bones not arteries. Critical for the healing knee and ACL graft maturation.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">With your fattiest meal. Fat-soluble, absorbs better.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Magnesium Glycinate</span><span class="supp-dose">300 to 400 mg / night</span></div><div class="supp-desc">Helps Reta constipation, improves sleep and recovery, reduces muscle cramps. Glycinate form is gentlest on the stomach and absorbs well.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">At night, 30 to 60 min before bed. Improves sleep quality.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Collagen + Vit C</span><span class="supp-dose">10 to 15 g + 50 mg (reduce on KLOW days)</span></div><div class="supp-desc">Stimulates collagen synthesis in tendons and ligaments at the time of exercise loading. Reduce dose on KLOW days since GHK-Cu covers the same mechanism.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">30 to 60 min before lower-body sessions only.</span></div></div>
+  </div>
+
+  <div class="card">
+    <span class="tier-badge tier-a">Tier 2: Strong additions</span>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Omega-3 Fish Oil</span><span class="supp-dose">2 to 3 g EPA + DHA / day</span></div><div class="supp-desc">Anti-inflammatory support for the healing knee. Also helps preserve lean mass in a calorie deficit, stacking with your creatine and protein work.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">With food, split across two meals to avoid aftertaste.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Electrolytes</span><span class="supp-dose">1 packet on training or GI days</span></div><div class="supp-desc">Reta GI side effects plus calorie deficit depletes sodium, potassium, magnesium fast. Prevents the fatigue and foggy-head spiral.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">Morning or during your workout.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Psyllium Husk Fiber</span><span class="supp-dose">5 to 10 g / day</span></div><div class="supp-desc">GLP-1 constipation is real and fiber makes a bigger difference than people expect. Chase with a full glass of water every time or it backfires.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">Before a meal. Full glass of water with it.</span></div></div>
+  </div>
+
+  <div class="card">
+    <span class="tier-badge tier-n">Tier 3: Optional</span>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Glucosamine + Chondroitin</span><span class="supp-dose">1,500 + 1,200 mg / day</span></div><div class="supp-desc">Supports knee cartilage. Takes 8 to 12 weeks to notice effect. Important: glucosamine can affect blood sugar in some people. Flag with clinician given Reta's glucagon component.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">With meals. Long-term play.</span></div></div>
+    <div class="supp"><div class="supp-top"><span class="supp-name">Zinc</span><span class="supp-dose">15 to 25 mg / day</span></div><div class="supp-desc">Calorie restriction depletes zinc. Low zinc slows healing, recovery, and testosterone. Inexpensive and worth adding.</div><div class="when-row"><span class="when-pill">When</span><span class="when-txt">With dinner, not at the same time as magnesium.</span></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Daily schedule</div>
+    <div style="margin-top:10px">
+      <div class="sched-row"><span class="sched-pill">Morning</span><span class="sched-txt">D3 + K2 with breakfast, Omega-3 with food, Psyllium before eating, Electrolytes if training</span></div>
+      <div class="sched-row"><span class="sched-pill">Pre-knee</span><span class="sched-txt">KLOW 30 to 60 min before lower-body session. Collagen + Vit C same time (half dose on KLOW days)</span></div>
+      <div class="sched-row"><span class="sched-pill">Post-workout</span><span class="sched-txt">Creatine in shake or water, Protein shake if you are behind on target</span></div>
+      <div class="sched-row"><span class="sched-pill">Evening</span><span class="sched-txt">Magnesium before bed, Zinc with dinner (not at same time as magnesium)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- WORKOUT TAB -->
+<div class="panel" id="panel-workout">
+
+  <div class="card">
+    <div class="card-title">Pain rule</div>
+    <div style="margin-top:10px">
+      <div class="light g"><div class="pip"></div><b>0 to 3 / 10:</b> Mild, gone by next morning. Keep going, progress when it feels easy.</div>
+      <div class="light y"><div class="pip"></div><b>4 to 5 or next-day swelling:</b> Drop load or range. Stay in current phase longer.</div>
+      <div class="light r"><div class="pip"></div><b>Sharp, above 5, locking, or giving way:</b> Stop and get checked.</div>
+    </div>
+    <div class="callout"><b>4 sessions a week:</b> S1 and S3 are lower / knee days. S2 and S4 are upper / core. Walk on off days. Advance phase only when current phase is pain-free and feels easy. No running, jumping, or cutting until PT or surgeon clears you.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">8-week tracker</div>
+    <div style="font-size:12px;color:var(--muted);margin:4px 0 12px" id="trk-count">0 of 32 sessions</div>
+    <div class="trk-grid" id="trk-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:12px">The program</div>
+    <div id="phases-area"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Every session</div>
+    <div style="margin-top:8px">
+      <div class="light g"><div class="pip"></div><b>Warm up:</b> 5 min on the bike, then cable TKEs to wake the knee before any load.</div>
+      <div class="light g"><div class="pip"></div><b>After lower days:</b> ice 10 to 15 min if any swelling. Normal soreness is fine.</div>
+      <div class="light y"><div class="pip"></div><b>Not yet:</b> running, jumping, cutting, pivoting. Phase 4 builds toward it, PT clears it.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- HISTORY TAB -->
+<div class="panel" id="panel-history">
+
+  <div class="install-card">
+    <div class="install-title">📱 Install as iPhone app</div>
+    <div class="install-step"><div class="install-num">1</div><div>Open this file hosted online in Safari (GitHub Pages, Netlify, or any free host)</div></div>
+    <div class="install-step"><div class="install-num">2</div><div>Tap the Share button (the box with an arrow pointing up)</div></div>
+    <div class="install-step"><div class="install-num">3</div><div>Tap "Add to Home Screen" and then "Add"</div></div>
+    <div class="install-step"><div class="install-num">4</div><div>The app appears on your home screen. Data saves automatically in your browser.</div></div>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5">If you open this file directly from your Files app, data may not persist between sessions. Hosting it online is the reliable path. Ask Claude to help you set up GitHub Pages for free if you need it.</div>
+  </div>
+
+  <button class="export-btn" onclick="exportCSV()">
+    ⬇️ Download history as CSV (opens in Excel)
+  </button>
+
+  <div class="card">
+    <div class="card-ey">Last 14 days</div>
+    <div class="card-title" style="margin-bottom:12px">Averages</div>
+    <div class="avgs-grid">
+      <div class="avg-card"><div class="v" id="avg-knee">--</div><div class="l">knee / 10</div></div>
+      <div class="avg-card"><div class="v" id="avg-energy">--</div><div class="l">energy / 5</div></div>
+      <div class="avg-card"><div class="v" id="avg-sleep">--</div><div class="l">sleep / 5</div></div>
+    </div>
+    <div class="dose-stats" style="margin-top:8px">
+      <div class="dose-stat"><div class="v" id="avg-reta">0</div><div class="l">reta doses</div></div>
+      <div class="dose-stat"><div class="v" id="avg-klow">0</div><div class="l">klow doses</div></div>
+    </div>
+  </div>
+
+  <div id="hist-list"></div>
+
+  <div class="footer-disc">
+    Not medical advice. Both Retatrutide and KLOW are investigational and not FDA approved. Clear the supplement stack with a clinician. Get a PT on the knee when you can.
+  </div>
+
+</div>
+
+</div><!-- end scroll -->
+
+<script>
+var CHECK_SVG = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+var TODAY = new Date().toISOString().slice(0,10);
+
+var CHECKS = [
+  {id:'p', g:'Muscle', t:'Hit protein target', s:'See Protein tab'},
+  {id:'cr', g:'Muscle', t:'Creatine 5g done', s:''},
+  {id:'wr', g:'Muscle', t:'Training or walk done', s:''},
+  {id:'me', g:'Gut', t:'Smaller, frequent meals', s:'No big greasy ones'},
+  {id:'fi', g:'Gut', t:'Psyllium fiber done', s:'Full glass of water with it'},
+  {id:'wa', g:'Hydration', t:'Steady water all day', s:'Half bodyweight in oz'},
+  {id:'el', g:'Hydration', t:'Electrolytes if needed', s:'Training or GI side effects'},
+  {id:'hr', g:'Safety', t:'Checked resting heart rate', s:'Note any big jump'},
+  {id:'sl', g:'Recovery', t:'7 to 9 hrs sleep targeted', s:'Magnesium at night helps'},
+  {id:'ic', g:'Recovery', t:'Iced knee if swelling', s:'10 to 15 min after lower days'},
+  {id:'co', g:'Recovery', t:'Collagen + Vit C pre-knee session', s:'30 to 60 min before'},
+];
+
+var SIDES = ['Nausea','Fatigue','Heart rate up','Tingling','Constipation','Diarrhea','Headache','None'];
+
+var PHASES = [
+  {n:'P1', t:'Reactivate', w:'Weeks 1 to 2',
+   goal:'Wake up the quad, glute, and hamstring. Nothing should hurt. Upper body trains hard for muscle preservation.',
+   lower:[['Leg press, high foot, shallow (90+ degrees)','3 x 12'],['Lying leg curl','3 x 12'],['Hip abductor machine','3 x 15'],['Cable terminal knee extension (TKE)','3 x 15'],['Seated calf raise','3 x 15'],['Hip thrust machine or glute bridge','3 x 12'],['10 min easy stationary bike','Daily warm-up'],['Single-leg balance holding machine','3 x 20 sec']],
+   upper:[['Chest press machine','3 x 12'],['Seated cable row','3 x 12'],['Shoulder press machine','3 x 10'],['Lat pulldown','3 x 12'],['Cable face pull','3 x 15'],['Plank','3 x 25 sec'],['Dead bug','3 x 8 / side']]},
+  {n:'P2', t:'Build the Base', w:'Weeks 3 to 4',
+   goal:'Add load and a little more depth. Closed-chain strength only. Pain-free throughout.',
+   lower:[['Leg press, progress depth and load','3 x 10'],['Lying leg curl, heavier','3 x 10'],['Hip abductor machine','3 x 15'],['Cable TKE, heavier','3 x 12'],['Leg extension, last 30 degrees only, light','3 x 12'],['Smith machine squat to box','3 x 10'],['Calf press on leg press','3 x 15'],['Single-leg balance, harder surface','3 x 30 sec']],
+   upper:[['Flat DB or machine press','3 x 10'],['One-arm cable row','3 x 10 / side'],['DB overhead press','3 x 10'],['Lat pulldown close grip','3 x 12'],['Cable face pull','3 x 15'],['Pallof press','3 x 10 / side'],['Side plank','3 x 20 sec / side']]},
+  {n:'P3', t:'Strengthen and Load', w:'Weeks 5 to 6',
+   goal:'Real strength work. More depth, heavier loads, single-leg progressions. Pain-free only.',
+   lower:[['Leg press, heavier and more depth','3 x 8 to 10'],['DB Romanian deadlift','3 x 10'],['Leg curl, heavier','3 x 10'],['Step-up onto bench with DBs','3 x 8 / leg'],['Goblet squat','3 x 8 to 10'],['Single-leg press, light and controlled','3 x 8 / leg'],['Barbell or DB hip thrust','3 x 10'],['Single-leg calf raise','3 x 12']],
+   upper:[['DB or barbell bench press','3 x 8 to 10'],['Barbell or DB row','3 x 8 to 10'],['Overhead press','3 x 8 to 10'],['Lat pulldown or assisted pull-up','3 x 10'],['Bicep curl','3 x 12'],['Cable tricep pushdown','3 x 12'],['Cable chop','3 x 10 / side']]},
+  {n:'P4', t:'Integrate and Push', w:'Weeks 7 to 8',
+   goal:'Return-to-sport prep. No running, jumping, or cutting until PT or surgeon clears you.',
+   lower:[['Leg press, max load','4 x 8'],['Barbell Romanian deadlift','3 x 8 to 10'],['Leg curl, heavier','3 x 10'],['Bulgarian split squat (Smith machine)','3 x 8 / leg'],['Eccentric step-down off bench','3 x 8 / leg'],['Lateral band walk','3 x 12 / side'],['Single-leg RDL with DB','3 x 8 / leg'],['Barbell hip thrust, heavier','3 x 10']],
+   upper:[['Press, progress load','4 x 6 to 8'],['Row, progress load','4 x 6 to 8'],['Overhead press','3 x 8'],['Pull-ups or lat pulldown','3 x 8 to 10'],['DB incline press','3 x 8'],['Farmer carries (heavy)','3 x 30 sec'],['RKC plank','3 x 30 sec']]}
+];
+
+// ─── Storage (localStorage) ───────────────────────────────────────────────────
+function sg(k, fb) { try { var r = localStorage.getItem(k); return r !== null ? JSON.parse(r) : fb; } catch(e) { return fb; } }
+function ss(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+
+// ─── State ────────────────────────────────────────────────────────────────────
+var state, profile, tracker, dayList, openPhase = -1;
+
+function newDay() {
+  return { retaDose:'', retaSides:[], klowDose:'', klowNotes:'',
+    energy:3, sleep:3, knee:3, weight:'', checks:{}, meals:[false,false,false,false], notes:'' };
+}
+
+function init() {
+  profile = sg('profile', { curW:'', goalW:'' });
+  tracker = sg('tracker', {});
+  state = sg('day:'+TODAY, newDay());
+  dayList = sg('dayList', []);
+  if (!dayList.includes(TODAY)) { dayList = [TODAY, ...dayList].slice(0,90); ss('dayList', dayList); }
+
+  // Format date
+  var dt = new Date(TODAY+'T12:00:00');
+  document.getElementById('hdr-date').textContent = dt.toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+  document.getElementById('check-total').textContent = CHECKS.length;
+
+  buildChecklist();
+  buildSides();
+  buildMeals();
+  buildTracker();
+  buildPhases();
+  loadState();
+}
+
+function loadState() {
+  setNum('energy', state.energy||3, 5, false);
+  setNum('sleep', state.sleep||3, 5, false);
+  setNum('knee', state.knee||3, 10, true);
+  if (state.weight) document.getElementById('inp-weight').value = state.weight;
+  if (state.retaDose) document.getElementById('inp-reta').value = state.retaDose;
+  if (state.klowDose) document.getElementById('inp-klow').value = state.klowDose;
+  if (state.klowNotes) document.getElementById('inp-klow-notes').value = state.klowNotes;
+  if (state.notes) document.getElementById('inp-notes').value = state.notes;
+  updateSides();
+  updateChecks();
+  updateMeals();
+  if (profile.curW) document.getElementById('inp-curW').value = profile.curW;
+  if (profile.goalW) document.getElementById('inp-goalW').value = profile.goalW;
+  calcProtein();
+  updateTracker();
+}
+
+function save() { ss('day:'+TODAY, state); }
+
+function sf(k, v) { state[k] = v; save(); }
+function sp(k, v) { profile[k] = v; ss('profile', profile); }
+
+// ─── Number pickers ───────────────────────────────────────────────────────────
+function setNum(key, val, max, isKnee) {
+  document.getElementById('val-'+key).textContent = val;
+  var bars = document.getElementById('bars-'+key);
+  bars.innerHTML = '';
+  var kneeColor = isKnee ? (val <= 3 ? 'var(--ok)' : val <= 5 ? 'var(--a)' : 'var(--red)') : 'var(--g)';
+  for (var i = 0; i < max; i++) {
+    var s = document.createElement('div');
+    s.className = 'bar-seg';
+    s.style.background = i < val ? kneeColor : 'var(--faint)';
+    bars.appendChild(s);
+  }
+  if (isKnee) {
+    document.getElementById('val-knee').style.color = kneeColor;
+    document.querySelector('[onclick="adj(\'knee\',1,0,10)"]').style.background = kneeColor;
+    document.querySelector('[onclick="adj(\'knee\',1,0,10)"]').style.borderColor = kneeColor;
+  }
+}
+
+function adj(key, delta, min, max) {
+  var cur = state[key] !== undefined ? state[key] : 3;
+  state[key] = Math.min(max, Math.max(min, cur + delta));
+  setNum(key, state[key], max, key === 'knee');
+  save();
+}
+
+// ─── Sides ────────────────────────────────────────────────────────────────────
+function buildSides() {
+  var area = document.getElementById('sides-area');
+  SIDES.forEach(function(s) {
+    var b = document.createElement('button');
+    b.className = 'tag'; b.textContent = s; b.dataset.side = s;
+    b.onclick = function() { toggleSide(s); };
+    area.appendChild(b);
+  });
+}
+
+function toggleSide(s) {
+  var arr = state.retaSides || [];
+  state.retaSides = arr.includes(s) ? arr.filter(function(x){return x!==s;}) : [...arr, s];
+  updateSides(); save();
+}
+
+function updateSides() {
+  document.querySelectorAll('.tag[data-side]').forEach(function(b) {
+    b.classList.toggle('on', (state.retaSides||[]).includes(b.dataset.side));
+  });
+}
+
+// ─── Checklist ────────────────────────────────────────────────────────────────
+function buildChecklist() {
+  var area = document.getElementById('checklist-area');
+  var groups = [...new Set(CHECKS.map(function(c){return c.g;}))];
+  groups.forEach(function(g) {
+    var lbl = document.createElement('div');
+    lbl.className = 'g-lbl'; lbl.textContent = g;
+    area.appendChild(lbl);
+    CHECKS.filter(function(c){return c.g===g;}).forEach(function(c) {
+      var row = document.createElement('div');
+      row.className = 'check-row'; row.dataset.cid = c.id;
+      row.innerHTML = '<div class="chk" id="chk-'+c.id+'">'+CHECK_SVG+'</div>'
+        +'<div><div class="ck-text" id="ckt-'+c.id+'">'+c.t+'</div>'
+        +(c.s?'<div class="ck-sub">'+c.s+'</div>':'')+'</div>';
+      row.onclick = function() { toggleCheck(c.id); };
+      area.appendChild(row);
+    });
+  });
+}
+
+function toggleCheck(id) {
+  state.checks = state.checks || {};
+  state.checks[id] = !state.checks[id];
+  updateOneCheck(id); updateCheckCount(); save();
+}
+
+function updateOneCheck(id) {
+  var on = !!(state.checks && state.checks[id]);
+  var chk = document.getElementById('chk-'+id);
+  var txt = document.getElementById('ckt-'+id);
+  if (chk) chk.classList.toggle('on', on);
+  if (txt) txt.className = 'ck-text' + (on ? ' ck-done' : '');
+}
+
+function updateChecks() {
+  CHECKS.forEach(function(c) { updateOneCheck(c.id); });
+  updateCheckCount();
+}
+
+function updateCheckCount() {
+  var done = CHECKS.filter(function(c){return state.checks && state.checks[c.id];}).length;
+  document.getElementById('check-count').textContent = done;
+}
+
+// ─── Protein ──────────────────────────────────────────────────────────────────
+function buildMeals() {
+  var area = document.getElementById('meal-area');
+  for (var i = 0; i < 4; i++) {
+    (function(idx) {
+      var b = document.createElement('button');
+      b.className = 'meal-btn'; b.id = 'meal-'+idx;
+      b.innerHTML = '<div class="mv" id="mealv-'+idx+'">0g</div><div class="ml">Meal '+(idx+1)+'</div><div class="mc" id="mealc-'+idx+'"></div>';
+      b.onclick = function() { toggleMeal(idx); };
+      area.appendChild(b);
+    })(i);
+  }
+}
+
+function toggleMeal(i) {
+  state.meals = state.meals || [false,false,false,false];
+  state.meals[i] = !state.meals[i];
+  updateMeals(); save();
+}
+
+function updateMeals() {
+  var cur = parseFloat(profile.curW)||0;
+  var goal = parseFloat(profile.goalW)||0;
+  var target = goal > 0 ? goal : (cur > 0 ? Math.round(cur*0.8) : 0);
+  var per = target > 0 ? Math.round(target/4) : 0;
+  var hit = (state.meals||[]).filter(Boolean).length;
+  var logged = hit * per;
+  var pct = target > 0 ? Math.min(100, Math.round((logged/target)*100)) : 0;
+  for (var i = 0; i < 4; i++) {
+    var on = state.meals && state.meals[i];
+    document.getElementById('meal-'+i).className = 'meal-btn' + (on ? ' on' : '');
+    document.getElementById('mealv-'+i).textContent = (per||0)+'g';
+    document.getElementById('mealc-'+i).textContent = on ? '✓' : '';
+  }
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = target > 0 ? (logged+' g of '+target+' g today') : '0 g today';
+}
+
+function calcProtein() {
+  var cur = parseFloat(profile.curW)||0;
+  var goal = parseFloat(profile.goalW)||0;
+  var target = goal > 0 ? goal : (cur > 0 ? Math.round(cur*0.8) : 0);
+  var per = target > 0 ? Math.round(target/4) : 0;
+  var water = cur > 0 ? Math.round(cur/2) : 0;
+  document.getElementById('p-target').textContent = target || '--';
+  document.getElementById('p-range').textContent = cur > 0 ? ('Sanity range: '+Math.round(cur*0.7)+' to '+Math.round(cur*0.9)+' g') : 'Enter weights above to set target';
+  document.getElementById('p-water').textContent = water || '--';
+  document.getElementById('p-per').textContent = per || '--';
+  updateMeals();
+}
+
+// ─── Tracker ──────────────────────────────────────────────────────────────────
+function buildTracker() {
+  var grid = document.getElementById('trk-grid');
+  ['Week','S1','S2','S3','S4'].forEach(function(h) {
+    var d = document.createElement('div');
+    d.className = 'trk-hd'; d.textContent = h;
+    grid.appendChild(d);
+  });
+  for (var w = 1; w <= 8; w++) {
+    (function(wk) {
+      var wlbl = document.createElement('div');
+      wlbl.className = 'trk-wk'; wlbl.textContent = 'Wk '+wk;
+      grid.appendChild(wlbl);
+      for (var s = 1; s <= 4; s++) {
+        (function(sn) {
+          var key = 'w'+wk+'s'+sn;
+          var el = document.createElement('div');
+          el.className = 'trk-dot'; el.id = 'trk-'+key;
+          el.innerHTML = CHECK_SVG;
+          el.onclick = function() { toggleSession(key); };
+          grid.appendChild(el);
+        })(s);
+      }
+    })(w);
+  }
+}
+
+function toggleSession(key) {
+  tracker[key] = !tracker[key];
+  document.getElementById('trk-'+key).classList.toggle('on', !!tracker[key]);
+  updateTracker(); ss('tracker', tracker);
+}
+
+function updateTracker() {
+  var done = Object.values(tracker).filter(Boolean).length;
+  document.getElementById('trk-count').textContent = done+' of 32 sessions';
+  for (var w = 1; w <= 8; w++) {
+    for (var s = 1; s <= 4; s++) {
+      var key = 'w'+w+'s'+s;
+      var el = document.getElementById('trk-'+key);
+      if (el) el.classList.toggle('on', !!tracker[key]);
+    }
+  }
+}
+
+// ─── Phases ───────────────────────────────────────────────────────────────────
+function buildPhases() {
+  var area = document.getElementById('phases-area');
+  PHASES.forEach(function(ph, idx) {
+    var wrap = document.createElement('div');
+    wrap.style.borderBottom = '1px solid var(--faint)';
+    wrap.style.paddingBottom = '4px';
+    wrap.style.marginBottom = '4px';
+    var bodyId = 'pb-'+idx;
+    var chevId = 'pc-'+idx;
+    var lowerRows = ph.lower.map(function(r) { return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('');
+    var upperRows = ph.upper.map(function(r) { return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('');
+    wrap.innerHTML = '<div class="phase-hdr" onclick="togglePhase('+idx+')">'
+      +'<div class="phase-num">'+ph.n+'</div>'
+      +'<div><div class="phase-title">'+ph.t+'</div><div class="phase-weeks">'+ph.w+'</div></div>'
+      +'<span class="phase-chev" id="'+chevId+'">&#9656;</span>'
+      +'</div>'
+      +'<div class="phase-body" id="'+bodyId+'">'
+      +'<div class="phase-goal">'+ph.goal+'</div>'
+      +'<div class="day-lbl">Sessions 1 and 3: Lower and knee</div>'
+      +'<table class="ex-tbl"><tbody>'+lowerRows+'</tbody></table>'
+      +'<div class="day-lbl" style="margin-top:12px">Sessions 2 and 4: Upper and core</div>'
+      +'<table class="ex-tbl"><tbody>'+upperRows+'</tbody></table>'
+      +'</div>';
+    area.appendChild(wrap);
+  });
+}
+
+function togglePhase(idx) {
+  openPhase = openPhase === idx ? -1 : idx;
+  for (var i = 0; i < PHASES.length; i++) {
+    var body = document.getElementById('pb-'+i);
+    var chev = document.getElementById('pc-'+i);
+    if (body) body.classList.toggle('open', i === openPhase);
+    if (chev) chev.classList.toggle('open', i === openPhase);
+  }
+}
+
+// ─── Tab switching ────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  var tabs = ['today','protein','klow','workout','history'];
+  tabs.forEach(function(t) {
+    document.getElementById('panel-'+t).classList.toggle('on', t === tab);
+  });
+  document.querySelectorAll('.tab').forEach(function(b) {
+    b.classList.toggle('on', b.getAttribute('onclick').includes("'"+tab+"'"));
+  });
+  if (tab === 'history') renderHistory();
+  document.getElementById('scroll').scrollTop = 0;
+}
+
+// ─── History ──────────────────────────────────────────────────────────────────
+function fmtDateShort(d) {
+  var dt = new Date(d+'T12:00:00');
+  return {
+    wd: dt.toLocaleDateString('en-US',{weekday:'short'}),
+    mo: dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+  };
+}
+
+function renderHistory() {
+  var sorted = [...dayList].sort(function(a,b){return b.localeCompare(a);});
+  var recent = sorted.slice(0,14).map(function(d){return sg('day:'+d,null);}).filter(Boolean);
+  var avgKnee = recent.length ? (recent.reduce(function(s,d){return s+(d.knee||0);},0)/recent.length).toFixed(1) : '--';
+  var avgEnergy = recent.length ? (recent.reduce(function(s,d){return s+(d.energy||0);},0)/recent.length).toFixed(1) : '--';
+  var avgSleep = recent.length ? (recent.reduce(function(s,d){return s+(d.sleep||0);},0)/recent.length).toFixed(1) : '--';
+  var withReta = recent.filter(function(d){return d.retaDose;}).length;
+  var withKlow = recent.filter(function(d){return d.klowDose;}).length;
+  document.getElementById('avg-knee').textContent = avgKnee;
+  document.getElementById('avg-energy').textContent = avgEnergy;
+  document.getElementById('avg-sleep').textContent = avgSleep;
+  document.getElementById('avg-reta').textContent = withReta;
+  document.getElementById('avg-klow').textContent = withKlow;
+
+  var list = document.getElementById('hist-list');
+  list.innerHTML = '';
+  if (sorted.length === 0) { list.innerHTML = '<div class="empty-hist">No history yet. Start logging on the Today tab.</div>'; return; }
+
+  sorted.forEach(function(date) {
+    var d = sg('day:'+date, null);
+    if (!d) return;
+    var fd = fmtDateShort(date);
+    var kneeColor = (d.knee||0) <= 3 ? 'var(--ok)' : (d.knee||0) <= 5 ? 'var(--a)' : 'var(--red)';
+    var checksDone = CHECKS.filter(function(c){return d.checks && d.checks[c.id];}).length;
+    var detId = 'detail-'+date;
+    var card = document.createElement('div');
+    card.className = 'hist-card';
+    var tags = (d.retaDose ? '<span class="htag g">Reta '+d.retaDose+'mg</span>' : '') + (d.klowDose ? '<span class="htag a">KLOW '+d.klowDose+'mg</span>' : '');
+    var compChecks = CHECKS.filter(function(c){return d.checks&&d.checks[c.id];}).map(function(c){return '<span class="cc">'+c.t+'</span>';}).join('');
+    var sidesTxt = d.retaSides && d.retaSides.length ? '<div class="detail-block"><b>Side effects:</b> '+d.retaSides.join(', ')+'</div>' : '';
+    var klowN = d.klowNotes ? '<div class="detail-block"><b>KLOW notes:</b> '+d.klowNotes+'</div>' : '';
+    var notes = d.notes ? '<div class="detail-block"><b>Notes:</b> '+d.notes+'</div>' : '';
+    card.innerHTML = '<div class="hist-row">'
+      +'<div class="hist-date"><div class="wd">'+fd.wd+'</div><div class="mo">'+fd.mo+'</div></div>'
+      +'<div class="hist-info"><div class="hist-tags">'+tags+'</div><div class="hist-meta">Checks: '+checksDone+'/'+CHECKS.length+(d.weight?' &middot; '+d.weight+' lbs':'')+'</div></div>'
+      +'<div class="hist-knee"><div class="v" style="color:'+kneeColor+'">'+(d.knee!==undefined?d.knee:'--')+'</div><div class="l">knee</div></div>'
+      +'<span style="color:var(--muted);font-size:14px;margin-left:4px" id="arr-'+date+'">&#9656;</span>'
+      +'</div>'
+      +'<div class="hist-detail" id="'+detId+'">'
+      +'<div class="detail-scores">'
+      +'<div class="dscore"><div class="v">'+(d.energy||'--')+'</div><div class="l">/ 5 energy</div></div>'
+      +'<div class="dscore"><div class="v">'+(d.sleep||'--')+'</div><div class="l">/ 5 sleep</div></div>'
+      +'<div class="dscore"><div class="v" style="color:'+kneeColor+'">'+(d.knee!==undefined?d.knee:'--')+'</div><div class="l">/ 10 knee</div></div>'
+      +'</div>'
+      +sidesTxt+klowN+notes
+      +(compChecks?'<div class="completed-checks">'+compChecks+'</div>':'')
+      +'</div>';
+    card.querySelector('.hist-row').addEventListener('click', function() {
+      var det = document.getElementById(detId);
+      var open = det.classList.toggle('open');
+      document.getElementById('arr-'+date).style.transform = open ? 'rotate(90deg)' : 'none';
+    });
+    list.appendChild(card);
+  });
+}
+
+// ─── Export CSV ───────────────────────────────────────────────────────────────
+function exportCSV() {
+  var rows = [['Date','Reta Dose (mg)','Side Effects','KLOW Dose (mg)','KLOW Notes','Energy (1-5)','Sleep (1-5)','Knee Pain (0-10)','Weight (lbs)','Checks Done','Meals Hit','Notes']];
+  var sorted = [...dayList].sort(function(a,b){return b.localeCompare(a);});
+  sorted.forEach(function(date) {
+    var d = sg('day:'+date, null);
+    if (!d) return;
+    var checksDone = CHECKS.filter(function(c){return d.checks&&d.checks[c.id];}).length;
+    var mealsDone = (d.meals||[]).filter(Boolean).length;
+    rows.push([
+      date, d.retaDose||'', (d.retaSides||[]).join('; '), d.klowDose||'', d.klowNotes||'',
+      d.energy||'', d.sleep||'', d.knee!==undefined?d.knee:'', d.weight||'',
+      checksDone, mealsDone, d.notes||''
+    ]);
+  });
+  var csv = rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+  var blob = new Blob([csv], {type:'text/csv'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'comeback-log-'+TODAY+'.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ─── Go ───────────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
